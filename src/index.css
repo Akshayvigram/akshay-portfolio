@@ -1,0 +1,286 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Theme tokens ───────────────────────────────────────────── */
+:root {
+  /* Light mode */
+  --bg:             #fafaf8;
+  --surface:        #ffffff;
+  --card:           #f5f2ed;
+  --fg:             #0f0f0f;
+  --fg-90:          rgba(15,15,15,0.90);
+  --fg-80:          rgba(15,15,15,0.80);
+  --fg-70:          rgba(15,15,15,0.70);
+  --fg-60:          rgba(15,15,15,0.60);
+  --fg-55:          rgba(15,15,15,0.55);
+  --fg-50:          rgba(15,15,15,0.50);
+  --fg-45:          rgba(15,15,15,0.45);
+  --fg-40:          rgba(15,15,15,0.40);
+  --fg-35:          rgba(15,15,15,0.35);
+  --fg-30:          rgba(15,15,15,0.30);
+  --fg-25:          rgba(15,15,15,0.25);
+  --fg-20:          rgba(15,15,15,0.20);
+  --fg-15:          rgba(15,15,15,0.15);
+  --fg-10:          rgba(15,15,15,0.10);
+  --fg-05:          rgba(15,15,15,0.05);
+  --glass-bg:       rgba(255,255,255,0.75);
+  --glass-bg-hover: rgba(255,255,255,0.95);
+  --glass-border:   rgba(15,15,15,0.12);
+  --glass-border-h: rgba(15,15,15,0.30);
+  --grid-line:      rgba(15,15,15,0.06);
+  --dot:            rgba(15,15,15,0.12);
+  --blob-opacity:   0.06;
+  --noise-opacity:  0;
+  --scrollbar-track:#f0ede8;
+  --shadow-sm:      rgba(15,15,15,0.06);
+  --shadow-md:      rgba(15,15,15,0.12);
+  --code-bg:        #f5f2ed;
+}
+
+.dark {
+  --bg:             #0c0c0c;
+  --surface:        #141414;
+  --card:           #1a1a1a;
+  --fg:             #f1f5f9;
+  --fg-90:          rgba(241,245,249,0.90);
+  --fg-80:          rgba(241,245,249,0.80);
+  --fg-70:          rgba(241,245,249,0.70);
+  --fg-60:          rgba(241,245,249,0.60);
+  --fg-55:          rgba(241,245,249,0.55);
+  --fg-50:          rgba(241,245,249,0.50);
+  --fg-45:          rgba(241,245,249,0.45);
+  --fg-40:          rgba(241,245,249,0.40);
+  --fg-35:          rgba(241,245,249,0.35);
+  --fg-30:          rgba(241,245,249,0.30);
+  --fg-25:          rgba(241,245,249,0.25);
+  --fg-20:          rgba(241,245,249,0.20);
+  --fg-15:          rgba(241,245,249,0.15);
+  --fg-10:          rgba(241,245,249,0.10);
+  --fg-05:          rgba(241,245,249,0.05);
+  --glass-bg:       rgba(20,20,20,0.78);
+  --glass-bg-hover: rgba(30,30,30,0.92);
+  --glass-border:   rgba(241,245,249,0.10);
+  --glass-border-h: rgba(241,245,249,0.22);
+  --grid-line:      rgba(241,245,249,0.05);
+  --dot:            rgba(241,245,249,0.10);
+  --blob-opacity:   0.15;
+  --noise-opacity:  0.025;
+  --scrollbar-track:#0c0c0c;
+  --shadow-sm:      transparent;
+  --shadow-md:      transparent;
+  --code-bg:        #1a1a1a;
+}
+
+/* ── Base ───────────────────────────────────────────────────── */
+@layer base {
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html {
+    scroll-behavior: smooth;
+    /* Smooth theme transition on everything except animations */
+    transition: background-color 0.3s ease;
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--fg);
+    font-family: 'Inter', sans-serif;
+    overflow-x: hidden;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  ::-webkit-scrollbar { width: 3px; }
+  ::-webkit-scrollbar-track { background: var(--scrollbar-track); }
+  ::-webkit-scrollbar-thumb { background: var(--fg-30); border-radius: 2px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--fg-50); }
+
+  ::selection { background: var(--fg-20); color: var(--fg); }
+}
+
+/* ── Utility classes ────────────────────────────────────────── */
+@layer utilities {
+  /* Foreground text */
+  .text-fg        { color: var(--fg); }
+  .text-fg-90     { color: var(--fg-90); }
+  .text-fg-80     { color: var(--fg-80); }
+  .text-fg-70     { color: var(--fg-70); }
+  .text-fg-60     { color: var(--fg-60); }
+  .text-fg-55     { color: var(--fg-55); }
+  .text-fg-50     { color: var(--fg-50); }
+  .text-fg-45     { color: var(--fg-45); }
+  .text-fg-40     { color: var(--fg-40); }
+  .text-fg-35     { color: var(--fg-35); }
+  .text-fg-30     { color: var(--fg-30); }
+  .text-fg-25     { color: var(--fg-25); }
+  .text-fg-20     { color: var(--fg-20); }
+
+  /* Hover foreground */
+  .hover\:text-fg:hover    { color: var(--fg); }
+  .hover\:text-fg-80:hover { color: var(--fg-80); }
+
+  /* Foreground borders */
+  .border-fg-5  { border-color: var(--fg-05); }
+  .border-fg-10 { border-color: var(--fg-10); }
+  .border-fg-15 { border-color: var(--fg-15); }
+
+  /* Glass morphism */
+  .glass {
+    background: var(--glass-bg);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid var(--glass-border);
+    box-shadow: 0 4px 24px var(--shadow-sm);
+    transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+  }
+  .glass-hover:hover {
+    background: var(--glass-bg-hover);
+    border-color: var(--glass-border-h);
+    box-shadow: 0 8px 40px var(--shadow-md);
+  }
+
+  /* Emphasis text (was gradient — now flat monochrome) */
+  .gradient-text      { color: var(--fg); }
+  .gradient-text-warm { color: var(--fg-70); }
+
+  /* Glows */
+  .glow-primary { box-shadow: 0 0 40px var(--fg-10), 0 0 80px var(--fg-05); }
+  .glow-text    { text-shadow: 0 0 40px var(--fg-30); }
+
+  /* Noise overlay (dark only) */
+  .noise-overlay::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 9998;
+    opacity: var(--noise-opacity);
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+    background-size: 128px 128px;
+  }
+
+  /* Backgrounds */
+  .grid-bg {
+    background-image:
+      linear-gradient(var(--grid-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+  .dot-bg {
+    background-image: radial-gradient(var(--dot) 1px, transparent 1px);
+    background-size: 28px 28px;
+  }
+
+  /* Shimmer */
+  .shimmer-text {
+    background: linear-gradient(90deg, var(--fg-40) 0%, var(--fg-90) 25%, var(--fg-40) 50%, var(--fg-90) 75%, var(--fg-40) 100%);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: shimmer 4s linear infinite;
+  }
+
+  /* Timeline */
+  .timeline-line {
+    background: linear-gradient(to bottom, var(--fg-60), var(--fg-20), transparent);
+  }
+
+  /* Surface bg */
+  .bg-surface { background-color: var(--surface); }
+  .bg-card    { background-color: var(--card); }
+  .bg-fg-05   { background-color: var(--fg-05); }
+  .bg-fg-10   { background-color: var(--fg-10); }
+
+  /* Code block */
+  .code-bg { background: var(--code-bg); }
+}
+
+/* ── Aurora blobs ───────────────────────────────────────────── */
+.aurora-blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(72px);
+  pointer-events: none;
+  will-change: transform;
+  contain: layout style;
+  opacity: var(--blob-opacity);
+}
+
+/* ── Logo mark ──────────────────────────────────────────────── */
+/* logo-mark.png is black ink on transparent — invert it to white in dark
+   mode instead of keeping two separate image assets. */
+.logo-mark {
+  transition: filter 0.3s ease;
+}
+.dark .logo-mark {
+  filter: invert(1);
+}
+
+/* ── Custom cursor ──────────────────────────────────────────── */
+.cursor-dot {
+  position: fixed;
+  pointer-events: none;
+  z-index: 99999;
+  border-radius: 50%;
+  will-change: transform;
+}
+
+/* ── Particles (canvas) ─────────────────────────────────────── */
+.particle-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* ── Keyframes ──────────────────────────────────────────────── */
+@keyframes shimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position:  200% center; }
+}
+
+@keyframes countGlow {
+  0%, 100% { text-shadow: 0 0 20px rgba(128,128,128,0.5); }
+  50%       { text-shadow: 0 0 40px rgba(160,160,160,0.8), 0 0 80px rgba(128,128,128,0.3); }
+}
+
+.stat-number { animation: countGlow 3s ease-in-out infinite; }
+
+@keyframes spin-slow {
+  to { transform: rotate(360deg); }
+}
+.spin-slow { animation: spin-slow 14s linear infinite; }
+
+/* ── Name wipe-reveal (Hero) ────────────────────────────────── */
+/* The name renders once, normally, in its final solid color — no duplicated
+   glyph layers. A plain opaque rectangle (not text, so nothing to
+   anti-alias against the glyphs) sits over it and wipes away left-to-right
+   via clip-path, uncovering the real text underneath. Two independently
+   rendered copies of the same glyph never align pixel-for-pixel at curves
+   (e.g. the descender loop on "g"), which is what caused the earlier
+   background-clip and stacked-layers approaches to show a faint seam. */
+.name-reveal-veil {
+  position: absolute;
+  /* Taller than the line box on purpose — a tight leading (0.98) means glyph
+     descenders/ascenders can visually extend past their own line box, and
+     this must fully cover that overflow or a not-yet-revealed descender
+     (e.g. on "g"/"y") would poke out below the veil's edge. */
+  top: -0.2em;
+  bottom: -0.4em;
+  left: 0;
+  right: 0;
+  background: var(--bg);
+  clip-path: inset(0 0 0 0%);
+  animation: name-reveal 2.6s cubic-bezier(0.45, 0, 0.2, 1) 0.3s forwards;
+}
+
+@keyframes name-reveal {
+  to { clip-path: inset(0 0 0 100%); }
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
+}
